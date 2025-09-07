@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình Tạo Prompt Giáo Dục</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .result-box { 
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+            border: 1px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="gradient-bg py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-white text-center mb-2">🎓 Trình Tạo Prompt Giáo Dục</h1>
+            <p class="text-blue-100 text-center">Tạo prompt chuyên nghiệp cho giảng dạy Văn và Kiểm tra</p>
+            <p class="text-blue-200 text-center mt-2 text-sm">Tác giả: Vũ Tiến Lực - 0969068849</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Tab Navigation -->
+        <div class="flex mb-8 bg-white rounded-lg p-2 card-shadow">
+            <button id="tab-literature" class="flex-1 py-3 px-6 rounded-md font-medium transition-all duration-200 bg-blue-500 text-white">
+                📚 Môn Văn
+            </button>
+            <button id="tab-assessment" class="flex-1 py-3 px-6 rounded-md font-medium transition-all duration-200 text-gray-600 hover:bg-gray-100">
+                📝 Kiểm Tra
+            </button>
+            <button id="tab-guide" class="flex-1 py-3 px-6 rounded-md font-medium transition-all duration-200 text-gray-600 hover:bg-gray-100">
+                📖 Hướng Dẫn
+            </button>
+            <button id="tab-ai-links" class="flex-1 py-3 px-6 rounded-md font-medium transition-all duration-200 text-gray-600 hover:bg-gray-100">
+                🤖 AI Tools
+            </button>
+        </div>
+
+        <!-- Literature Section -->
+        <div id="literature-section" class="bg-white rounded-xl p-8 card-shadow">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                📚 Tạo Prompt Hướng Dẫn Viết Văn
+            </h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Loại bài văn</label>
+                    <select id="essay-type" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Chọn loại bài văn...</option>
+                        <option value="Tự sự">Tự sự</option>
+                        <option value="Miêu tả">Miêu tả</option>
+                        <option value="Biểu cảm">Biểu cảm</option>
+                        <option value="Thuyết minh">Thuyết minh</option>
+                        <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+                        <option value="Nghị luận văn học">Nghị luận văn học</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Đề bài</label>
+                    <textarea id="essay-topic" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập đề bài văn cần hướng dẫn..."></textarea>
+                </div>
+
+                <button onclick="generateLiteraturePrompt()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+                    ✨ Tạo Prompt Hướng Dẫn
+                </button>
+            </div>
+        </div>
+
+        <!-- Assessment Section -->
+        <div id="assessment-section" class="bg-white rounded-xl p-8 card-shadow hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                📝 Tạo Prompt Câu Hỏi Kiểm Tra
+            </h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên môn học</label>
+                    <input type="text" id="subject-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: Ngữ văn, Lịch sử, Địa lý...">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên bài học</label>
+                    <input type="text" id="lesson-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập tên bài học cần kiểm tra...">
+                </div>
+
+                <button onclick="generateAssessmentPrompt()" class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+                    ✨ Tạo Prompt Kiểm Tra
+                </button>
+            </div>
+        </div>
+
+        <!-- Guide Section -->
+        <div id="guide-section" class="bg-white rounded-xl p-8 card-shadow hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                📖 Hướng Dẫn Sử Dụng
+            </h2>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="font-bold text-blue-800 mb-3">🎯 Mục đích của ứng dụng</h3>
+                    <p class="text-gray-700">Ứng dụng này giúp giáo viên tạo ra các prompt chuyên nghiệp để sử dụng với các AI như ChatGPT, Claude, Gemini... nhằm tạo nội dung giảng dạy chất lượng cao.</p>
+                </div>
+
+                <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+                    <h3 class="font-bold text-green-800 mb-3">📚 Cách sử dụng tab Môn Văn</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Chọn loại bài văn từ dropdown (Tự sự, Miêu tả, Biểu cảm...)</li>
+                        <li>Nhập đề bài văn cần hướng dẫn</li>
+                        <li>Nhấn "Tạo Prompt Hướng Dẫn"</li>
+                        <li>Sao chép prompt và dán vào AI để nhận hướng dẫn chi tiết</li>
+                    </ol>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-500">
+                    <h3 class="font-bold text-purple-800 mb-3">📝 Cách sử dụng tab Kiểm Tra</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Nhập tên môn học (Ngữ văn, Lịch sử, Địa lý...)</li>
+                        <li>Nhập tên bài học cần tạo câu hỏi kiểm tra</li>
+                        <li>Nhấn "Tạo Prompt Kiểm Tra"</li>
+                        <li>Sao chép prompt và sử dụng với AI để tạo bộ câu hỏi</li>
+                    </ol>
+                </div>
+
+                <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-yellow-800 mb-3">💡 Lưu ý quan trọng</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Prompt được tạo dựa trên chương trình GDPT 2018 và sách "Chân trời sáng tạo"</li>
+                        <li>Phù hợp cho học sinh THCS và THPT</li>
+                        <li>Có thể chỉnh sửa prompt theo nhu cầu cụ thể</li>
+                        <li>Sử dụng nút "Sao Chép" để copy nhanh prompt</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Links Section -->
+        <div id="ai-links-section" class="bg-white rounded-xl p-8 card-shadow hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                🤖 Liên Kết Đến Các AI Tools
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-r from-green-400 to-blue-500 p-6 rounded-lg text-white">
+                    <h3 class="font-bold text-xl mb-3">🤖 ChatGPT</h3>
+                    <p class="mb-4 text-green-100">AI mạnh mẽ của OpenAI, miễn phí và trả phí</p>
+                    <div class="space-y-2">
+                        <a href="https://chat.openai.com" target="_blank" class="block bg-white text-green-600 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors text-center">
+                            Truy cập ChatGPT
+                        </a>
+                        <button onclick="copyLink('https://chat.openai.com')" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded font-medium transition-colors">
+                            📋 Sao chép link
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-400 to-pink-500 p-6 rounded-lg text-white">
+                    <h3 class="font-bold text-xl mb-3">🧠 Claude</h3>
+                    <p class="mb-4 text-purple-100">AI của Anthropic, xuất sắc trong phân tích văn bản</p>
+                    <div class="space-y-2">
+                        <a href="https://claude.ai" target="_blank" class="block bg-white text-purple-600 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors text-center">
+                            Truy cập Claude
+                        </a>
+                        <button onclick="copyLink('https://claude.ai')" class="w-full bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded font-medium transition-colors">
+                            📋 Sao chép link
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-400 to-indigo-500 p-6 rounded-lg text-white">
+                    <h3 class="font-bold text-xl mb-3">💎 Gemini</h3>
+                    <p class="mb-4 text-blue-100">AI của Google, tích hợp tốt với các dịch vụ Google</p>
+                    <div class="space-y-2">
+                        <a href="https://gemini.google.com" target="_blank" class="block bg-white text-blue-600 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors text-center">
+                            Truy cập Gemini
+                        </a>
+                        <button onclick="copyLink('https://gemini.google.com')" class="w-full bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-medium transition-colors">
+                            📋 Sao chép link
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-orange-400 to-red-500 p-6 rounded-lg text-white">
+                    <h3 class="font-bold text-xl mb-3">🚀 Perplexity</h3>
+                    <p class="mb-4 text-orange-100">AI tìm kiếm thông minh với nguồn tham khảo</p>
+                    <div class="space-y-2">
+                        <a href="https://perplexity.ai" target="_blank" class="block bg-white text-orange-600 px-4 py-2 rounded font-medium hover:bg-gray-100 transition-colors text-center">
+                            Truy cập Perplexity
+                        </a>
+                        <button onclick="copyLink('https://perplexity.ai')" class="w-full bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded font-medium transition-colors">
+                            📋 Sao chép link
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-gray-50 p-6 rounded-lg">
+                <h3 class="font-bold text-gray-800 mb-3">📝 Cách sử dụng với AI:</h3>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                    <li>Tạo prompt bằng ứng dụng này</li>
+                    <li>Sao chép prompt đã tạo</li>
+                    <li>Mở một trong các AI tools ở trên</li>
+                    <li>Dán prompt vào và nhấn Enter</li>
+                    <li>AI sẽ tạo nội dung theo yêu cầu của bạn</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="mt-8 hidden">
+            <div class="result-box rounded-xl p-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">🎯 Prompt Đã Tạo</h3>
+                    <button onclick="copyToClipboard()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200">
+                        📋 Sao Chép
+                    </button>
+                </div>
+                <div id="generated-prompt" class="bg-white p-6 rounded-lg border-2 border-dashed border-gray-300 whitespace-pre-wrap font-mono text-sm leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.getElementById('tab-literature').addEventListener('click', function() {
+            switchTab('literature');
+        });
+
+        document.getElementById('tab-assessment').addEventListener('click', function() {
+            switchTab('assessment');
+        });
+
+        document.getElementById('tab-guide').addEventListener('click', function() {
+            switchTab('guide');
+        });
+
+        document.getElementById('tab-ai-links').addEventListener('click', function() {
+            switchTab('ai-links');
+        });
+
+        function switchTab(tab) {
+            // Update tab buttons
+            const tabs = ['literature', 'assessment', 'guide', 'ai-links'];
+            tabs.forEach(tabName => {
+                const element = document.getElementById(`tab-${tabName}`);
+                if (element) {
+                    element.className = 'flex-1 py-3 px-6 rounded-md font-medium transition-all duration-200 ' + 
+                        (tab === tabName ? 'bg-blue-500 text-white' : 'text-gray-600 hover:bg-gray-100');
+                }
+            });
+
+            // Show/hide sections
+            document.getElementById('literature-section').classList.toggle('hidden', tab !== 'literature');
+            document.getElementById('assessment-section').classList.toggle('hidden', tab !== 'assessment');
+            document.getElementById('guide-section').classList.toggle('hidden', tab !== 'guide');
+            document.getElementById('ai-links-section').classList.toggle('hidden', tab !== 'ai-links');
+            
+            // Hide result when switching tabs
+            document.getElementById('result-section').classList.add('hidden');
+        }
+
+        function generateLiteraturePrompt() {
+            const essayType = document.getElementById('essay-type').value;
+            const essayTopic = document.getElementById('essay-topic').value.trim();
+
+            if (!essayType || !essayTopic) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            const prompt = `Vai trò: Bạn là giáo viên Ngữ văn xuất sắc, có 20 năm kinh nghiệm dạy học sinh cấp 2.
+
+Nhiệm vụ: Hãy lập kế hoạch hướng dẫn chi tiết để học sinh yếu Văn có thể làm được một bài văn ${essayType} với đề: "${essayTopic}".
+
+Yêu cầu:
+1. Nêu rõ mục tiêu: HS cần hiểu và viết được gì sau bài này.
+2. Chia quá trình làm bài thành 3 phần: Mở bài – Thân bài – Kết bài.
+3. Trong **Thân bài**, hướng dẫn từng đoạn theo công thức:
+   - Dẫn ý/ câu/ sự việc chính.
+   - Giải thích/ miêu tả/ phân tích.
+   - Rút ý nghĩa hoặc cảm xúc.
+4. Đưa gợi ý dàn ý mẫu (dưới dạng gạch đầu dòng).
+5. Đưa ví dụ minh họa ngắn (1–2 câu) để HS dễ hình dung.
+6. Nhắc mẹo viết ngắn gọn, rõ ràng, có câu liên kết.
+
+Đầu ra: Một bản hướng dẫn đơn giản, dễ áp dụng cho học sinh yếu Văn.`;
+
+            displayResult(prompt);
+        }
+
+        function generateAssessmentPrompt() {
+            const subjectName = document.getElementById('subject-name').value.trim();
+            const lessonName = document.getElementById('lesson-name').value.trim();
+
+            if (!subjectName || !lessonName) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            const prompt = `Vai trò: Bạn là giáo viên xuất sắc, có 20 năm kinh nghiệm giảng dạy THCS và THPT, am hiểu chương trình GDPT 2018 và bộ sách "Chân trời sáng tạo".
+
+Nhiệm vụ: Hãy soạn bộ câu hỏi kiểm tra – tìm hiểu cho bài: "${subjectName} - ${lessonName}".
+
+Yêu cầu:
+1. Câu hỏi phải bám sát nội dung bài học trong SGK "Chân trời sáng tạo".
+2. Cấu trúc đề:
+   - 2–3 câu khởi động (gợi nhớ kiến thức cũ, dễ trả lời).
+   - 3–5 câu hỏi chính (trắc nghiệm/tự luận ngắn, đi vào trọng tâm kiến thức mới).
+   - 1–2 câu vận dụng hoặc liên hệ thực tế.
+3. Ngôn ngữ rõ ràng, phù hợp học sinh trung bình – yếu.
+4. Đầu ra chia 2 phần:
+   - **Phần 1: Bộ câu hỏi (chưa có đáp án)**
+   - **Phần 2: Đáp án gợi ý** (liệt kê riêng phía sau).`;
+
+            displayResult(prompt);
+        }
+
+        function displayResult(prompt) {
+            document.getElementById('generated-prompt').textContent = prompt;
+            document.getElementById('result-section').classList.remove('hidden');
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard() {
+            const promptText = document.getElementById('generated-prompt').textContent;
+            navigator.clipboard.writeText(promptText).then(function() {
+                // Show success feedback
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✅ Đã Sao Chép!';
+                button.classList.remove('bg-purple-500', 'hover:bg-purple-600');
+                button.classList.add('bg-green-500');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-500');
+                    button.classList.add('bg-purple-500', 'hover:bg-purple-600');
+                }, 2000);
+            }).catch(function(err) {
+                alert('Không thể sao chép. Vui lòng chọn và sao chép thủ công.');
+            });
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(function() {
+                // Show success feedback
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✅ Đã sao chép!';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }).catch(function(err) {
+                alert('Không thể sao chép link. Vui lòng sao chép thủ công: ' + url);
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b30901b3f089bc',t:'MTc1NzIxNDg1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
